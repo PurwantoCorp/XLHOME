@@ -3,26 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Halaman Utama</title>
+  <title>XL Home</title>
   <style>
-    html, body, iframe {
+    html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
-      border: none;
+      overflow: hidden;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
       display: block;
     }
   </style>
 </head>
 <body>
-  <iframe id="appFrame" allow="clipboard-write; fullscreen"></iframe>
-
+  <iframe id="appFrame" allow="geolocation; microphone; camera"></iframe>
   <script>
     const BASE_URL = "https://script.google.com/macros/s/AKfycbw3Prp2toZPG4GS5S3LjAcf7YqQD6z1a5UAheAYeftma5BDCust6rC25CX5-ZZNblOF/exec";
-    const params = new URLSearchParams(window.location.search);
-    const targetUrl = params.toString() ? `${BASE_URL}?${params.toString()}` : BASE_URL;
-    document.getElementById("appFrame").src = targetUrl;
+    const params = window.location.search || "";
+    document.getElementById("appFrame").src = BASE_URL + params;
   </script>
 </body>
 </html>
